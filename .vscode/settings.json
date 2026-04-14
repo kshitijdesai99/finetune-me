@@ -1,0 +1,5 @@
+{
+    "python.defaultInterpreterPath": "/root/kshitij-exp/finetune-me/.venv/bin/python",
+    "jupyter.kernels.filter": [],
+    "jupyter.notebookFileRoot": "${workspaceFolder}"
+}
