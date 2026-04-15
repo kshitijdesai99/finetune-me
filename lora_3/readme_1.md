@@ -90,9 +90,56 @@ Dry run completed successfully. The LoRA training pipeline is runnable and ready
 - Backend remained `xformers` fallback; `Flash Attention 2` was not active for this completed run.
 - Loss improved steadily throughout training, with the best recorded eval loss at the final checkpoint.
 
-## Environment Update After 0.8B Run
+## 4B Training Run
 
-- **Installed FA2 wheel**: `flash-attn==2.8.3`
-- **Matched stack**: `torch==2.10.0`, `CUDA 12.8`, `Python 3.12`
-- **Purpose**: enable Flash Attention 2 for subsequent H100 LoRA runs
-- **Current 4B training config**: `Qwen/Qwen3.5-4B`, `BATCH_SIZE=64`, `EVAL_BATCH=64`, `GRAD_ACCUM=2`, `NUM_EPOCHS=5`
+### Final Config
+
+- **Model**: `Qwen/Qwen3.5-4B`
+- **Train examples**: `16,702`
+- **Eval examples**: `4,017`
+- **Train batch size**: `128`
+- **Eval batch size**: `128`
+- **Gradient accumulation**: `2`
+- **Effective batch size**: `256`
+- **Epochs**: `5`
+- **Learning rate**: `2e-4`
+- **Warmup ratio**: `0.05`
+- **Logging / eval / save steps**: `10 / 100 / 100`
+
+### Final Metrics
+
+- **Train loss**: `0.4130`
+- **Best eval loss**: `0.5300` at step `200`
+- **Final eval loss**: `0.5546`
+- **Train runtime**: `4660.39s` (~`1h 17m 40s`)
+- **Train samples/sec**: `17.919`
+- **Train steps/sec**: `0.071`
+
+### Eval Loss Progression
+
+- **Step 100**: `0.5506`
+- **Step 200**: `0.5300`
+- **Step 300**: `0.5534`
+- **Step 330**: `0.5546`
+
+### Validation Quality
+
+- **chrF2 on 4,017 validation examples**: `60.20`
+- **Gain vs zero-shot 4B**: `+14.54`
+- **Gain vs fine-tuned 0.8B**: `+12.05`
+- **Gain vs zero-shot 9B**: `+8.75`
+
+### Saved Artifacts
+
+- **Final adapter**: `lora_3/outputs/qwen3.5-4b/adapter_model.safetensors`
+- **Training log**: `lora_3/outputs/qwen3.5-4b/train.log`
+- **Trainer state**: `lora_3/outputs/qwen3.5-4b/trainer_state.json`
+- **Training summary**: `lora_3/outputs/qwen3.5-4b/training_summary.json`
+- **Predictions**: `Inference_pipeline_finetuned/predictions_4b.jsonl`
+- **Checkpoints**: `checkpoint-100`, `checkpoint-200`, `checkpoint-300`, `checkpoint-330`
+
+### Notes
+
+- Training completed successfully on `NVIDIA H100 NVL`.
+- `Flash Attention 2` was active for the completed `4B` run.
+- The best checkpoint by eval loss was step `200`, while the final saved adapter scored `60.20 chrF2` on the validation set.

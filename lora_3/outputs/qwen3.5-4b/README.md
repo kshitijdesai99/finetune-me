@@ -1,13 +1,16 @@
 ---
 base_model: Qwen/Qwen3.5-4B
-library_name: transformers
+library_name: peft
 model_name: qwen3.5-4b
 tags:
-- generated_from_trainer
-- trl
+- base_model:adapter:Qwen/Qwen3.5-4B
+- lora
 - sft
+- transformers
+- trl
 - unsloth
 licence: license
+pipeline_tag: text-generation
 ---
 
 # Model Card for qwen3.5-4b
@@ -35,6 +38,7 @@ This model was trained with SFT.
 
 ### Framework versions
 
+- PEFT 0.19.0
 - TRL: 0.24.0
 - Transformers: 5.5.0
 - Pytorch: 2.10.0
