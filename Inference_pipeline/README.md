@@ -15,8 +15,10 @@
 | `1.ipynb` | Initial exploration — single inference with Qwen3.5-0.8B |
 | `2.py` | Batch inference script — Qwen3.5-0.8B on full val set |
 | `3.py` | Batch inference script — Qwen3.5-2B on full val set |
+| `4.py` | Batch inference script — Qwen3.5-4B on full val set |
 | `2_predictions.jsonl` | Predictions from Qwen3.5-0.8B (4017 examples, chrF2=20.57) |
 | `3_predictions.jsonl` | Predictions from Qwen3.5-2B (4017 examples, chrF2=34.11) |
+| `4_predictions.jsonl` | Predictions from Qwen3.5-4B (4017 examples, chrF2=45.66) |
 
 ---
 
@@ -38,7 +40,7 @@ Strong scaling trend: each model step adds ~11–12 chrF2 points.
 |---|---|---|
 | `Qwen/Qwen3.5-0.8B` | 0.8B | 20.57 |
 | `Qwen/Qwen3.5-2B` | 2B | **34.11** |
-| `Qwen/Qwen3.5-4B` | 4B | pending |
+| `Qwen/Qwen3.5-4B` | 4B | **45.66** |
 
 ---
 
@@ -113,7 +115,7 @@ padding_side    = "left"
 |---|---|---|---|---|---|
 | Qwen3.5-0.8B | 0.8B | ~2 GB | RTX 5090 | 20.57 ✅ | — |
 | Qwen3.5-2B | 2B | ~5 GB | RTX 5090 | 34.11 ✅ | — |
-| Qwen3.5-4B | 4B | ~9 GB | RTX 5090 | — | — |
+| Qwen3.5-4B | 4B | ~9 GB | RTX 5090 | 45.66 ✅ | — |
 | Qwen3.5-9B | 9B | ~19 GB | RTX 5090 | — | — |
 | Qwen3.5-27B | 27B | ~55 GB bf16 | H100 80GB | — | — |
 | Qwen3.5-35B-A3B | 35B MoE | ~74 GB bf16 LoRA | H100 80GB | — | — |

@@ -36,7 +36,7 @@ model = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=dtype).to(dev
 model.eval()
 
 # ── data ──────────────────────────────────────────────────────────────────────
-VAL_PATH = "/root/kshitij-exp/finetune-me/dataset/output/val.jsonl"
+VAL_PATH = "/kshitij-exp/finetune-me/dataset/output/val.jsonl"
 val_records = []
 with open(VAL_PATH, encoding="utf-8") as f:
     for line in f:
@@ -48,9 +48,8 @@ SYSTEM_PROMPT = (
     "You are a helpful assistant. Translate the given English text to Kannada. "
     "Output only the Kannada translation, nothing else."
 )
-BATCH_SIZE = 128
+BATCH_SIZE = 512
 MAX_NEW_TOKENS = 128
-MAX_BATCHES = 1
 
 FEW_SHOT = [
     {"role": "user", "content": "Translate to Kannada: It has always been the right time for women to become fighter pilots."},
@@ -93,9 +92,7 @@ def run_batch(prompts: list) -> list:
 
 predictions, references = [], []
 
-for batch_idx, i in enumerate(tqdm(range(0, len(val_records), BATCH_SIZE), desc="Inferring", total=MAX_BATCHES)):
-    if batch_idx >= MAX_BATCHES:
-        break
+for batch_idx, i in enumerate(tqdm(range(0, len(val_records), BATCH_SIZE), desc="Inferring")):
     batch = val_records[i : i + BATCH_SIZE]
     prompts = [build_prompt(r["messages"][0]["content"]) for r in batch]
     refs = [r["messages"][1]["content"] for r in batch]

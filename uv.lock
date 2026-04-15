@@ -629,7 +629,7 @@ requires-dist = [
     { name = "ipywidgets", specifier = ">=8.1.8" },
     { name = "jupyter", specifier = ">=1.1.1" },
     { name = "sacrebleu", specifier = ">=2.4.0" },
-    { name = "torch", specifier = ">=2.11.0" },
+    { name = "torch", specifier = ">=2.7.0" },
     { name = "transformers", specifier = ">=5.5.4" },
 ]
 
