@@ -16,9 +16,11 @@
 | `2.py` | Batch inference script — Qwen3.5-0.8B on full val set |
 | `3.py` | Batch inference script — Qwen3.5-2B on full val set |
 | `4.py` | Batch inference script — Qwen3.5-4B on full val set |
+| `5.py` | Batch inference script — Qwen3.5-9B on full val set |
 | `2_predictions.jsonl` | Predictions from Qwen3.5-0.8B (4017 examples, chrF2=20.57) |
 | `3_predictions.jsonl` | Predictions from Qwen3.5-2B (4017 examples, chrF2=34.11) |
 | `4_predictions.jsonl` | Predictions from Qwen3.5-4B (4017 examples, chrF2=45.66) |
+| `5_predictions.jsonl` | Predictions from Qwen3.5-9B (4017 examples, chrF2=51.45) |
 
 ---
 
@@ -36,11 +38,25 @@ Strong scaling trend: each model step adds ~11–12 chrF2 points.
 
 ### Full val set (4017 examples)
 
-| Model | Params | chrF2 |
-|---|---|---|
-| `Qwen/Qwen3.5-0.8B` | 0.8B | 20.57 |
-| `Qwen/Qwen3.5-2B` | 2B | **34.11** |
-| `Qwen/Qwen3.5-4B` | 4B | **45.66** |
+| Model | Params | chrF2 | Δ vs prev |
+|---|---|---|---|
+| `Qwen/Qwen3.5-0.8B` | 0.8B | 20.57 | — |
+| `Qwen/Qwen3.5-2B` | 2B | 34.11 | +13.54 |
+| `Qwen/Qwen3.5-4B` | 4B | 45.66 | +11.55 |
+| `Qwen/Qwen3.5-9B` | 9B | **51.45** | +5.79 |
+
+Scaling gains are diminishing: 0.8B→2B (+13.5), 2B→4B (+11.6), 4B→9B (+5.8). The jump from 4B to 9B is roughly half the previous step — a sign of flattening returns at this task/dataset size.
+
+### Fine-tuned 0.8B (LoRA on H100)
+
+| Model | Method | Hardware | chrF2 | Δ vs zero-shot 0.8B |
+|---|---|---|---|---|
+| `Qwen/Qwen3.5-0.8B` | Zero-shot | RTX 5090 | 20.57 | — |
+| `Qwen/Qwen3.5-0.8B` | LoRA fine-tuned | H100 NVL | **48.15** | **+27.58** |
+
+This closes most of the gap to larger zero-shot models: the fine-tuned `0.8B` model substantially outperforms zero-shot `2B` (`34.11`) and lands close to zero-shot `4B` (`45.66`) / `9B` (`51.45`) quality, while using the smallest base model.
+
+Current H100 training environment note: the completed `0.8B` LoRA result above was produced before `Flash Attention 2` was installed, so that run used an `xformers` fallback backend. The H100 environment has since been updated with `flash-attn==2.8.3` for the current `Qwen/Qwen3.5-4B` LoRA experiment.
 
 ---
 
@@ -113,15 +129,16 @@ padding_side    = "left"
 
 | Model | Params | Min VRAM | Hardware | Zero-shot chrF2 | Fine-tuned chrF2 |
 |---|---|---|---|---|---|
-| Qwen3.5-0.8B | 0.8B | ~2 GB | RTX 5090 | 20.57 ✅ | — |
+| Qwen3.5-0.8B | 0.8B | ~2 GB | RTX 5090 / H100 | 20.57 ✅ | 48.15 ✅ |
 | Qwen3.5-2B | 2B | ~5 GB | RTX 5090 | 34.11 ✅ | — |
 | Qwen3.5-4B | 4B | ~9 GB | RTX 5090 | 45.66 ✅ | — |
-| Qwen3.5-9B | 9B | ~19 GB | RTX 5090 | — | — |
+| Qwen3.5-9B | 9B | ~19 GB | RTX 5090 | 51.45 ✅ | — |
 | Qwen3.5-27B | 27B | ~55 GB bf16 | H100 80GB | — | — |
 | Qwen3.5-35B-A3B | 35B MoE | ~74 GB bf16 LoRA | H100 80GB | — | — |
 | Qwen3.5-122B-A10B | 122B MoE | ~200+ GB | Multi-GPU H100 | — | — |
 
 ### Next Steps
-1. Run 4B and 9B zero-shot on this machine (RTX 5090) to complete the small-model scaling curve
-2. Fine-tune 0.8B and 2B with LoRA (see `../lora_3/LORA.ipynb`) and fill in fine-tuned column
-3. Move to H100 for 27B and 35B-A3B experiments
+1. ~~Run 4B and 9B zero-shot on this machine to complete the small-model scaling curve~~ ✅ Done (4B=45.66, 9B=51.45)
+2. ~~Fine-tune 0.8B with LoRA (see `../lora_3/train.py`) and fill in fine-tuned column~~ ✅ Done (`48.15 chrF2`, `+27.58` vs zero-shot)
+3. Run fresh `Qwen/Qwen3.5-4B` LoRA training on H100 with `BATCH_SIZE=64`, `EVAL_BATCH=64`, `GRAD_ACCUM=2` and `Flash Attention 2`
+4. Move to H100 for 27B and 35B-A3B experiments

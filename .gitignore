@@ -8,3 +8,19 @@ wheels/
 
 # Virtual environments
 .venv
+.env
+
+#Unsloth
+unsloth_compiled_cache/
+
+# Training outputs: keep logs + summaries, ignore weights/checkpoints
+lora_3/outputs/**/checkpoint-*/
+lora_3/outputs/**/*.safetensors
+lora_3/outputs/**/*.bin
+lora_3/outputs/**/*.pt
+lora_3/outputs/**/*.pth
+lora_3/outputs/**/*.ckpt
+lora_3/outputs/**/optimizer.pt
+lora_3/outputs/**/scheduler.pt
+lora_3/outputs/**/rng_state.pth
+lora_3/outputs/**/training_args.bin

@@ -1,0 +1,11 @@
+bitsandbytes==0.45.5
+datasets==4.3.0
+sacrebleu==2.4.0
+torch==2.10.0
+torchvision==0.25.0
+transformers==5.5.0
+trl==0.24.0
+unsloth==2026.4.4
+unsloth-zoo==2026.4.6
+--extra-index-url https://download.pytorch.org/whl/cu128
+flash-attn @ https://github.com/lesj0610/flash-attention/releases/download/v2.8.3-cu12-torch2.10-cp312/flash_attn-2.8.3%2Bcu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl

@@ -1,15 +1,24 @@
 [project]
 name = "finetune-me"
 version = "0.1.0"
-description = "Add your description here"
+description = "LoRA fine-tuning and inference benchmarks for English to Kannada translation"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "datasets>=4.8.4",
+    "bitsandbytes>=0.45.5",
+    "datasets>=4.3.0",
     "ipykernel>=7.2.0",
     "ipywidgets>=8.1.8",
     "jupyter>=1.1.1",
     "sacrebleu>=2.4.0",
-    "torch>=2.7.0",
-    "transformers>=5.5.4",
+    "torch>=2.10.0",
+    "transformers>=5.5.0",
+    "trl>=0.24.0",
+    "unsloth>=2026.4.4",
+    "unsloth-zoo>=2026.4.6",
+]
+
+[project.optional-dependencies]
+h100 = [
+    "flash-attn @ https://github.com/lesj0610/flash-attention/releases/download/v2.8.3-cu12-torch2.10-cp312/flash_attn-2.8.3%2Bcu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl",
 ]

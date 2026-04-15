@@ -1,0 +1,43 @@
+🦥 Unsloth: Will patch your computer to enable 2x faster free finetuning.
+Unsloth: Your Flash Attention 2 installation seems to be broken. Using Xformers instead. No performance changes will be seen.
+🦥 Unsloth Zoo will now patch everything to make training faster!
+==((====))==  Unsloth 2026.4.4: Fast Qwen3_5 patching. Transformers: 5.5.0.
+   \\   /|    NVIDIA H100 NVL. Num GPUs = 1. Max memory: 93.085 GB. Platform: Linux.
+O^O/ \_/ \    Torch: 2.10.0+cu128. CUDA: 9.0. CUDA Toolkit: 12.8. Triton: 3.6.0
+\        /    Bfloat16 = TRUE. FA [Xformers = 0.0.35. FA2 = False]
+ "-____-"     Free license: http://github.com/unslothai/unsloth
+Unsloth: Fast downloading is enabled - ignore downloading bars which are red colored!
+Unsloth: QLoRA and full finetuning all not selected. Switching to 16bit LoRA.
+Loading weights:   0%|          | 0/473 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 306/473 [00:00<00:00, 3050.48it/s]Loading weights: 100%|██████████| 473/473 [00:00<00:00, 3610.87it/s]
+Loaded fine-tuned model from /kshitij-exp/finetune-me/lora_3/outputs/qwen3.5-0.8b
+Loaded 4017 val examples
+Inferring:   0%|          | 0/8 [00:00<?, ?it/s]Inferring:  12%|█▎        | 1/8 [00:55<06:28, 55.48s/it]Inferring:  25%|██▌       | 2/8 [01:37<04:43, 47.29s/it]Inferring:  38%|███▊      | 3/8 [02:18<03:43, 44.70s/it]Inferring:  50%|█████     | 4/8 [03:00<02:54, 43.52s/it]Inferring:  62%|██████▎   | 5/8 [03:42<02:08, 42.86s/it]Inferring:  75%|███████▌  | 6/8 [04:23<01:24, 42.39s/it]Inferring:  88%|████████▊ | 7/8 [05:04<00:42, 42.07s/it]Inferring: 100%|██████████| 8/8 [05:47<00:00, 42.09s/it]Inferring: 100%|██████████| 8/8 [05:47<00:00, 43.39s/it]
+
+Done. 4017 predictions generated.
+
+Fine-tuned chrF score : 48.15
+Zero-shot baseline    : 20.57  (Qwen3.5-0.8B, from Inference_pipeline/2.py)
+Delta                 : +27.58
+Saved predictions to /kshitij-exp/finetune-me/Inference_pipeline_finetuned/predictions.jsonl
+
+--- Sample predictions ---
+[1] EN : Please intercede for us all and especially at the hour of our death, Amen.
+     REF: ನಿಮ್ಮ ಮಧ್ಯಸ್ಥಿಕೆಯನ್ನು ನಾವು ಎಲ್ಲಾ ಸಮಯದಲ್ಲೂ ಕೇಳುತ್ತೇವೆ, ವಿಶೇಷವಾಗಿ ನಮ್ಮ ಸಾವಿನ ಸಮಯದಲ್ಲಿ, ಆಮೆನ್.
+     PRE: ನಿಮಗೆ ಸಹಾಯ ಮಾಡಿ, ನಮ್ಮ ಎಲ್ಲರೂ ಮತ್ತು ವಿಶೇಷವಾಗಿ ನಮ್ಮ ಸಾವಿನ ಸಮಯದಲ್ಲಿ, ಅಮೆನು.
+
+[2] EN : Even if you are a native speaker of English, it is a very good idea to learn French, as it will help you understand your own language.
+     REF: ನೀವು ಸ್ಥಳೀಯ ಇಂಗ್ಲೀಷ್ ಸ್ಪೀಕರ್ ಆಗಿದ್ದರೆ, ಫ್ರೆಂಚ್ ಭಾಷೆಯನ್ನು ಕಲಿಯುವ ಅತ್ಯುತ್ತಮ ಕಾರಣವೆಂದರೆ ನಿಮ್ಮ ಸ್ವಂತ ಭಾಷೆಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+     PRE: ನೀವು ಇಂಗ್ಲಿಷ್ನ ಸ್ಥಳೀಯ ಮಾತುಕಾರರಾಗಿದ್ದರೂ ಸಹ, ಇದು ಫ್ರೆಂಚ್ ಕಲಿಯಲು ಬಹಳ ಒಳ್ಳೆಯ ಕಲ್ಪನೆ, ಏಕೆಂದರೆ ಇದು ನಿಮ್ಮ ಸ್ವಂತ ಭಾಷೆಯನ್ನು ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲು ಸಹಾಯ ಮಾಡುತ್ತದೆ.
+
+[3] EN : Both the Anti-Defamation League and the Poverty Law Center include it in their lists of hate groups.
+     REF: ಆಯ್೦ಟಿ-ಡಿಫಾರ್ಮೇಶನ್ ಲೀಗ್ ಮತ್ತು ಪಾವರ್ಟಿ ಲಾ ಸೆಂಟರ್ ಎರಡೂ ಅದನ್ನು ಅವುಗಳ ದ್ವೇಷ ಪಟ್ಟಿಗಳಲ್ಲಿ ಸೇರಿಸಿವೆ.
+     PRE: ಅಂತಿಮಿಟಿ ಲೈಂಗ್ ಮತ್ತು ಬಾಹ್ಯಾಂಗಿಕ ಕ್ಷೇತ್ರಗಳನ್ನು ತಮ್ಮ ಗುಂಪುಗಳಲ್ಲಿ ಒಳಗೊಂಡಿರುವುದು ಸಹ ಒಂದು.
+
+[4] EN : However none of them were taken as seriously because they did not have the data or know the mechanism for how species change over time.
+     REF: ಆದಾಗ್ಯೂ, ಅವುಗಳಲ್ಲಿ ಯಾವುದೂ ಗಂಭೀರವಾಗಿ ಪರಿಗಣಿಸಲ್ಪಟ್ಟಿಲ್ಲ ಏಕೆಂದರೆ ಅವುಗಳು ಡೇಟಾವನ್ನು ಹೊಂದಿಲ್ಲ ಅಥವಾ ಕಾಲಾನಂತರದಲ್ಲಿ ಜಾತಿಗಳು ಹೇಗೆ ಬದಲಾಗುತ್ತವೆ ಎಂಬುದಕ್ಕೆ ಯಾಂತ್ರಿಕತೆಯನ್ನು ತಿಳಿದಿವೆ.
+     PRE: ಆದಾಗ್ಯೂ ಅವುಗಳಲ್ಲಿ ಯಾರೂ ಗಂಭೀರವಾಗಿ ತೆಗೆದುಕೊಳ್ಳಲಾಗಲಿಲ್ಲ ಏಕೆಂದರೆ ಅವರು ಸಮಯದಿಂದ ಪ್ರಕೃತಿ ಹೇಗೆ ಬದಲಾಗುತ್ತದೆ ಎಂಬುದರ ಬಗ್ಗೆ ಡೇಟಾ ಅಥವಾ ಕಾರ್ಯಕ್ರಮವನ್ನು ತಿಳಿದಿಲ್ಲ.
+
+[5] EN : I hope it can still be accepted?]
+     REF: ಅದು ಈಗಲೂ ಪ್ರಸ್ತುತವಾಗಬಹುದೆಂದು ಮತ್ತೆ ಪೋಸ್ಟ್ ಮಾಡುತ್ತಿದ್ದೇನೆ ]
+     PRE: ಇದು ಇನ್ನೂ ಅನುಮತಿಸಲ್ಪಡಬಹುದು ಎಂದು ನಾನು ಭಾವಿಸುತ್ತೇನೆ?
+
