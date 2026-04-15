@@ -36,21 +36,37 @@ messages = [
     {
         "role": "system",
         "content": "You are a helpful assistant. Translate the given English text to Kannada. Output only the Kannada translation, nothing else.",
-    },
-    {"role": "user", "content": "Translate to Kannada: Please intercede for us all and especially at the hour of our death, Amen."},
+    }
 ]
 
-prompt = tokenizer.apply_chat_template(
-    messages,
-    tokenize=False,
-    add_generation_prompt=True,
-    enable_thinking=False,
-)
+def ask(query):
+    messages.append({"role": "user", "content": query})
 
-inputs = tokenizer(text=[prompt], return_tensors="pt").to(model.device)
-outputs = model.generate(**inputs, max_new_tokens=128, do_sample=False)
-decoded = tokenizer.decode(outputs[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True)
-print(decoded.strip())
+    prompt = tokenizer.apply_chat_template(
+        messages,
+        tokenize=False,
+        add_generation_prompt=True,
+        enable_thinking=False,
+    )
+
+    inputs = tokenizer(text=[prompt], return_tensors="pt").to(model.device)
+
+    outputs = model.generate(
+        **inputs,
+        max_new_tokens=128,
+        do_sample=False
+    )
+
+    response = tokenizer.decode(
+        outputs[0][inputs["input_ids"].shape[1]:],
+        skip_special_tokens=True
+    ).strip()
+
+    messages.append({"role": "assistant", "content": response})
+
+    return response
+
+print(ask("Translate to Kannada: The sky is blue."))
 ```
 
 ## Model Details
