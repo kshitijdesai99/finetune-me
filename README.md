@@ -1,36 +1,10 @@
-# Kannada Translation Fine-Tuning Benchmark
+# English to Kannada translation
 
-## Goal
+Fine-tuning Qwen3.5-4B on 16,702 English and Kannada sentence pairs raised its character-level F-score (chrF2) from **45.66 to 60.20** on 4,017 validation pairs.
 
-Compare parameter-efficient fine-tuning methods for **English → Kannada translation** using `Qwen/Qwen3.5-0.8B`.
+I used Low-Rank Adaptation (LoRA) to train a small set of weights while keeping the base model frozen. The same experiment on the 0.8B model raised its score from 20.57 to 48.15.
 
----
-
-## Setup
-
-* Same model, dataset, and evaluation across all methods — only **method changes**
-* 16,702 training pairs / 4,017 validation pairs
-
----
-
-## Methods
-
-| Method | Rationale |
-|--------|-----------|
-| **LoRA** | Primary baseline |
-| **QLoRA** | Tests quantization impact |
-| **Adapters** | Architectural alternative |
-| **Prefix Tuning** | No weight modification |
-
----
-
-## Metric
-
-**chrF** — character-level F-score.
-
-Kannada is agglutinative — words change form heavily based on grammar. chrF handles this better than BLEU, which fails on word-boundary mismatches for the same correct meaning.
-
----
+Start with the [zero-shot evaluation](Inference_pipeline/README.md) to see how each base model translates the same sentences. The [4B model card](lora_3/hf_model_card_4B.md) covers the trained adapter.
 
 ## Current Best Result
 
@@ -72,14 +46,6 @@ Artifacts:
 
 - **0.8B training summary**: `lora_3/outputs/qwen3.5-0.8b/training_summary.json`
 - **4B training summary**: `lora_3/outputs/qwen3.5-4b/training_summary.json`
-- **4B adapter**: `lora_3/outputs/qwen3.5-4b/adapter_model.safetensors`
+- **4B adapter** (generated during training, excluded from Git): `lora_3/outputs/qwen3.5-4b/adapter_model.safetensors`
 - **4B fine-tuned predictions**: `Inference_pipeline_finetuned/predictions_4b.jsonl`
 - **HF upload script**: `lora_3/push_to_hf_4b.py`
-
----
-
-## Question
-
-```text
-Which PEFT method best learns English → Kannada translation at ~1.8K pairs?
-```
